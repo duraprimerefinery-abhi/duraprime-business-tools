@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1">
+
+<title>Duraprime Business Tools</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 30px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    box-sizing: border-box;
+}
+
+button {
+    background: #174a72;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#result {
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Duraprime Business Tools</h1>
+
+<p>Industrial Product Enquiry Manager</p>
+
+<form id="enquiryForm">
+
+<input
+id="customer"
+placeholder="Customer Name"
+required>
+
+<select id="product">
+<option value="Bitumen">Bitumen</option>
+<option value="PPO">Plastic Pyrolysis Oil</option>
+</select>
+
+<input
+id="quantity"
+type="number"
+min="0.01"
+step="any"
+placeholder="Required Quantity"
+required>
+
+<button type="submit">
+Generate Enquiry Summary
+</button>
+
+</form>
+
+<div id="result" aria-live="polite"></div>
+
+</div>
+
+<script>
+document.getElementById("enquiryForm")
+.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const customer =
+        document.getElementById("customer").value.trim();
+
+    const product =
+        document.getElementById("product").value;
+
+    const quantity =
+        Number(document.getElementById("quantity").value);
+
+    if (!customer || !Number.isFinite(quantity)
+        || quantity <= 0) {
+        document.getElementById("result").textContent =
+            "Please enter valid enquiry details.";
+        return;
+    }
+
+    document.getElementById("result").textContent =
+        "Customer: " + customer +
+        " | Product: " + product +
+        " | Quantity: " + quantity;
+});
+</script>
+
+</body>
+</html>
